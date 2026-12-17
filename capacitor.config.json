@@ -1,0 +1,8 @@
+{
+  "appId": "et.edu.wku.gibigubae.beteseb",
+  "appName": "ግቢ ጉባኤ",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
