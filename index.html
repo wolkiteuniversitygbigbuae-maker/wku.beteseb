@@ -2,240 +2,289 @@
 <html lang="am">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>WKU ግቢ ጉባኤ — የቤተሰብ ሲስተም</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#165B43">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>WKU ግቢ ጉባኤ — የቤተሰብ መሙያ</title>
 <style>
 :root{
-  --bg:#f8fafc;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
-  --primary:#0f4c81;--primary-fg:#ffffff;--danger:#b91c1c;--ok:#15803d;--warn:#b45309;--soft:#f1f5f9;
+  --bg:#F4F6F4;
+  --surface:#FFFFFF;
+  --surface-2:#EEF2EE;
+  --text:#121E19;
+  --muted:#5F7068;
+  --border:#E2E8E4;
+  --primary:#165B43;
+  --primary-soft:#E6F2EC;
+  --primary-fg:#FFFFFF;
+  --amber:#B45309;
+  --amber-soft:#FEF3C7;
+  --danger:#B91C1C;
+  --danger-soft:#FEE2E2;
+  --shadow:0 1px 3px rgba(15,30,22,0.06),0 1px 2px rgba(15,30,22,0.04);
+  --shadow-lg:0 10px 30px rgba(15,30,22,0.18);
+  --radius:14px;
 }
 [data-theme="dark"]{
-  --bg:#0b1220;--card:#111827;--text:#f1f5f9;--muted:#94a3b8;--border:#1f2937;
-  --primary:#38bdf8;--primary-fg:#0b1220;--danger:#f87171;--ok:#4ade80;--warn:#fbbf24;--soft:#1e293b;
+  --bg:#0D1310;
+  --surface:#151E1A;
+  --surface-2:#1E2A24;
+  --text:#F1F5F3;
+  --muted:#95A79E;
+  --border:#25342D;
+  --primary:#34D399;
+  --primary-soft:#103125;
+  --primary-fg:#052016;
+  --amber:#FBBF24;
+  --amber-soft:#2E2208;
+  --danger:#F87171;
+  --danger-soft:#351515;
+  --shadow:0 1px 3px rgba(0,0,0,0.35);
+  --shadow-lg:0 12px 32px rgba(0,0,0,0.55);
 }
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{background:var(--bg);color:var(--text);font-size:14px;line-height:1.45;padding-bottom:72px}
-header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{font-weight:700;font-size:15px}
-.sub{font-size:12px;color:var(--muted)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--text);font-size:14.5px;line-height:1.45;padding-bottom:84px;min-height:100vh}
+
+.appbar{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.appbar-left{display:flex;align-items:center;gap:10px;min-width:0}
+.app-logo{width:34px;height:34px;border-radius:10px;background:var(--primary);color:var(--primary-fg);display:grid;place-items:center;flex-shrink:0}
+.app-title{font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.icon-btn:active{transform:scale(0.95)}
+.status-dot{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--primary-soft);color:var(--primary)}
+.status-dot.off{background:var(--amber-soft);color:var(--amber)}
+.status-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+
+main{max-width:560px;margin:0 auto;padding:14px 14px 24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 7px}
+.section-title{font-size:12.5px;font-weight:700;color:var(--muted)}
+
+label.field-lbl{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 5px}
+input,select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--text);font-size:14.5px}
+input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 16px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:active{transform:scale(0.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--primary);color:var(--primary-fg);border-color:transparent}
+.btn-soft{background:var(--primary-soft);color:var(--primary);border-color:transparent}
+.btn-amber{background:var(--amber-soft);color:var(--amber);border-color:transparent}
+.btn-danger-soft{background:var(--danger-soft);color:var(--danger);border-color:transparent}
+.btn-sm{min-height:34px;padding:6px 11px;font-size:12.5px;border-radius:9px}
+.btn-block{width:100%}
+
 .row{display:flex;align-items:center;gap:8px}
 .between{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.wrap{flex-wrap:wrap}
-main{max-width:720px;margin:0 auto;padding:12px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px}
-label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px;font-weight:600}
-input,select{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:14px}
-input:focus,select:focus{outline:2px solid var(--primary);border-color:transparent}
-button{cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px 12px;border-radius:6px;font-size:13px;font-weight:600}
-button.primary{background:var(--primary);color:var(--primary-fg);border-color:transparent}
-button.ok{background:var(--ok);color:#fff;border-color:transparent}
-button.danger{color:var(--danger);border-color:var(--danger);background:transparent}
-button.sm{padding:5px 9px;font-size:12px}
-button:disabled{opacity:.5;cursor:not-allowed}
-.badge{display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:var(--soft);color:var(--text)}
-.badge.ok{color:var(--ok)}
-.badge.warn{color:var(--warn)}
-.badge.danger{color:var(--danger)}
-.list-item{padding:10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px}
-.list-item:last-child{border-bottom:none}
-.list-item.clickable{cursor:pointer}
-.list-item.clickable:active{background:var(--soft)}
-nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(3,1fr)}
-nav.tabs button{border:none;border-radius:0;padding:12px 6px;background:transparent;color:var(--muted);font-size:13px}
-nav.tabs button.active{color:var(--primary);border-top:2px solid var(--primary);font-weight:700}
+
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--surface-2);color:var(--muted)}
+.chip.ok{background:var(--primary-soft);color:var(--primary)}
+.chip.amber{background:var(--amber-soft);color:var(--amber)}
+.chip.danger{background:var(--danger-soft);color:var(--danger)}
+
+.person-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);margin-bottom:7px}
+.person-row:last-child{margin-bottom:0}
+.p-ava{width:36px;height:36px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-weight:700;font-size:13px;display:grid;place-items:center;flex-shrink:0}
+.p-ava.f{background:#FCE7F3;color:#9D174D}
+[data-theme="dark"] .p-ava.f{background:#3F172C;color:#F9A8D4}
+.p-info{flex:1;min-width:0}
+.p-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-btn{width:30px;height:30px;border-radius:8px;border:none;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.rm-btn:active{background:var(--danger-soft);color:var(--danger)}
+
+.empty-slot{padding:12px;border:1.5px dashed var(--border);border-radius:12px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13.5px;cursor:pointer}
+.empty-slot:active{background:var(--surface-2)}
+
+.hero-strip{background:var(--primary-soft);border-radius:var(--radius);padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hero-title{font-weight:700;font-size:14.5px;color:var(--primary)}
+.hero-sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+.reg-card{background:var(--amber-soft);border-radius:12px;padding:12px;margin-top:12px}
+.reg-title{font-size:13px;font-weight:700;color:var(--amber);margin-bottom:3px}
+.reg-sub{font-size:12px;color:var(--text);opacity:.85;margin-bottom:9px}
+
+.fam-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:9px;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:var(--shadow)}
+.fam-card:active{background:var(--surface-2)}
+.fam-ava{width:42px;height:42px;border-radius:12px;background:var(--primary-soft);color:var(--primary);font-weight:800;font-size:12.5px;display:grid;place-items:center;flex-shrink:0}
+.fam-ava.pend{background:var(--amber-soft);color:var(--amber)}
+
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--surface);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.nav-item{border:none;background:transparent;color:var(--muted);padding:9px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:600;cursor:pointer;position:relative}
+.nav-item.active{color:var(--primary)}
+.nav-badge{position:absolute;top:5px;right:calc(50% - 22px);background:var(--amber);color:#fff;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:999px;display:grid;place-items:center;padding:0 4px}
+
+.backdrop{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,0.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:560px;height:84vh;border-radius:20px 20px 0 0;padding:10px 16px 18px;display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
+.sheet-handle{width:40px;height:4px;border-radius:999px;background:var(--border);margin:0 auto 10px}
+.sheet-body{overflow-y:auto;margin-top:10px;flex:1}
+.seg-ctrl{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface-2);padding:4px;border-radius:11px;margin-top:8px}
+.seg-ctrl button{border:none;background:transparent;color:var(--muted);padding:8px 6px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer}
+.seg-ctrl button.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#111C18;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:500;z-index:90;max-width:92%;text-align:center;box-shadow:var(--shadow-lg)}
 .hide{display:none!important}
-.toast{position:fixed;top:58px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 14px;border-radius:6px;font-size:13px;z-index:50;max-width:92%;text-align:center}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.slot{padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:var(--soft);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.search-box{max-height:260px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;margin-top:6px;background:var(--card)}
-.pill-toggle{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-top:6px}
-.pill-toggle button{flex:1;border:none;border-radius:0;padding:7px;font-size:12px;background:var(--bg)}
-.pill-toggle button.active{background:var(--primary);color:var(--primary-fg)}
-.stat-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:8px;text-align:center}
-.stat b{font-size:17px;display:block}
-.stat span{font-size:11px;color:var(--muted)}
 </style>
 </head>
 <body>
 
-<header>
-  <div>
-    <div class="brand">WKU ግቢ ጉባኤ</div>
-    <div class="sub" id="hdrSub">ኦፍላይን የቤተሰብ መቆጣጠሪያ</div>
+<header class="appbar">
+  <div class="appbar-left">
+    <div class="app-logo">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </div>
+    <div style="min-width:0">
+      <div class="app-title">WKU ግቢ ጉባኤ</div>
+      <div class="app-sub" id="hdrSub">የቤተሰብ መሙያ መተግበሪያ</div>
+    </div>
   </div>
   <div class="row">
-    <span class="badge" id="netBadge">...</span>
-    <button class="sm" id="themeBtn" onclick="toggleTheme()">🌙</button>
-    <button class="sm hide" id="logoutBtn" onclick="logout()">ውጣ</button>
+    <span class="status-dot" id="netBadge">ኦንላይን</span>
+    <button class="icon-btn" onclick="toggleTheme()" aria-label="ገጽታ">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="icon-btn hide" id="logoutBtn" onclick="logout()" aria-label="ውጣ">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    </button>
   </div>
 </header>
 
 <div id="toast" class="toast hide"></div>
 
-<!-- 1. LOGIN VIEW -->
+<!-- 1. LOGIN -->
 <main id="loginView">
-  <div class="card" style="margin-top:16px">
-    <h3 style="margin-bottom:4px">መግቢያ (PIN)</h3>
-    <div class="sub" style="margin-bottom:10px">የንስሐ አባት ይምረጡና ባለ 4 ዲጂት PIN ያስገቡ (ኢሜል አይጠይቅም)</div>
-    <label>የንስሐ አባት</label>
+  <div class="card" style="margin-top:20px;padding:20px">
+    <h2 style="font-size:19px;margin-bottom:4px">የቤተሰብ መሪዎች መግቢያ</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">የንስሐ አባትዎን ይምረጡና ባለ 4 ዲጂት PIN ያስገቡ። ከገቡ በኋላ ኦፍላይንም ይሠራል።</p>
+    <label class="field-lbl">የንስሐ አባት</label>
     <select id="loginFather"></select>
-    <label>PIN ኮድ</label>
-    <input id="loginPin" type="password" inputmode="numeric" maxlength="6" placeholder="ለምሳሌ 1007">
-    <div style="margin-top:12px" class="row">
-      <button class="primary" style="flex:1" id="loginBtn" onclick="doLogin()">ግባና ዳታ አውርድ</button>
-    </div>
-    <div id="loginMsg" class="sub" style="margin-top:8px;color:var(--danger)"></div>
+    <label class="field-lbl">PIN ኮድ</label>
+    <input id="loginPin" type="password" inputmode="numeric" maxlength="6" placeholder="ባለ 4 ዲጂት PIN">
+    <button class="btn btn-primary btn-block" style="margin-top:16px" id="loginBtn" onclick="doLogin()">ግባና ዝርዝሩን አውርድ</button>
+    <div id="loginMsg" style="margin-top:10px;font-size:13px;color:var(--danger);font-weight:600"></div>
   </div>
 </main>
 
-<!-- 2. MAIN APP VIEW -->
+<!-- 2. MAIN APP -->
 <main id="appView" class="hide">
-  <!-- Admin Father Switcher -->
-  <div id="adminBar" class="card hide">
+  <div id="adminBar" class="card hide" style="padding:10px 14px">
     <div class="between">
-      <span class="sub"><b>Admin እይታ፡</b> ንስሐ አባት ቀይር</span>
-      <select id="adminFatherSelect" style="width:auto;padding:5px 8px" onchange="switchFather(this.value)"></select>
+      <span style="font-size:12.5px;font-weight:700;color:var(--primary)">ዋና አስተዳዳሪ</span>
+      <select id="adminFatherSelect" style="width:auto;min-height:36px;padding:6px 10px" onchange="switchFather(this.value)"></select>
     </div>
   </div>
 
-  <!-- TAB 1: FAMILIES -->
-  <section id="tabFamilies">
-    <div class="stat-bar">
-      <div class="stat"><b id="stTotal">0</b><span>ጠቅላላ ልጆች</span></div>
-      <div class="stat"><b id="stFams">0</b><span>ቤተሰቦች</span></div>
-      <div class="stat"><b id="stPending">0</b><span>ያልተላኩ (Sync)</span></div>
+  <!-- TAB 1 (DEFAULT): ቀጥታ ንጹሕ የቤተሰብ መሙያ -->
+  <section id="tabForm">
+    <div class="hero-strip">
+      <div>
+        <div class="hero-title" id="formBannerTitle">አዲስ ቤተሰብ መሙያ</div>
+        <div class="hero-sub" id="formBannerSub">ሲላክ ሲስተሙ የቤተሰብ መለያ (FAM) በራሱ ይሰጣል</div>
+      </div>
+      <button class="btn btn-sm hide" id="cancelEditBtn" onclick="resetFormClean()">አዲስ ጀምር</button>
     </div>
 
-    <div class="between" style="margin-bottom:8px">
-      <input id="famFilter" placeholder="ቤተሰብ ወይም ስም ፈልግ..." oninput="renderFamilies()" style="flex:1">
-      <button class="primary" onclick="openNewFamily()">+ አዲስ ቤተሰብ</button>
-    </div>
-
-    <div class="card" style="padding:0" id="familiesList"></div>
-  </section>
-
-  <!-- TAB 2: EDITOR -->
-  <section id="tabEditor" class="hide">
+    <div class="section-head"><span class="section-title">1. የቤተሰብ አባት እና እናት</span></div>
     <div class="card">
-      <div class="between" style="margin-bottom:8px">
-        <b id="edTitle">የቤተሰብ ማስተካከያ</b>
-        <button class="sm" onclick="switchTab('tabFamilies')">← ተመለስ</button>
-      </div>
-
-      <div class="grid2">
-        <div>
-          <label>የቤተሰብ መለያ (Family ID)</label>
-          <input id="edFamCode" placeholder="ለምሳሌ FAM-101">
-        </div>
-        <div>
-          <label>የልጆች ብዛት</label>
-          <div style="padding:9px 10px;border:1px solid var(--border);border-radius:6px;background:var(--soft)">
-            <b id="edChildCount">0</b> ልጆች <span id="edOver8" class="badge warn hide">&gt;8</span>
-          </div>
-        </div>
-      </div>
-
-      <label>የቤተሰብ አባት (Father)</label>
+      <div style="font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px">የቤተሰብ አባት (Father)</div>
       <div id="slotFather"></div>
 
-      <label>የቤተሰብ እናት (Mother)</label>
+      <div style="font-size:12px;color:var(--muted);font-weight:600;margin:12px 0 6px">የቤተሰብ እናት (Mother)</div>
       <div id="slotMother"></div>
+    </div>
 
-      <label>ልጆች (ያለ ገደብ መጨመር ይቻላል)</label>
+    <div class="section-head">
+      <span class="section-title">2. የቤተሰቡ ልጆች (<span id="childCnt">0</span>)</span>
+      <span class="chip ok" id="fatherCountChip">0 ተማሪዎች</span>
+    </div>
+    <div class="card">
       <div id="slotChildren"></div>
 
-      <div class="row" style="margin-top:12px">
-        <button class="ok" style="flex:1" onclick="saveFamilyLocal()">💾 አስቀምጥ (Offline)</button>
-      </div>
-    </div>
+      <button class="btn btn-soft btn-block" style="margin-top:10px" onclick="openPicker('CHILD')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        ልጅ ፈልገህ ጨምር (በአማርኛ ወይም በእንግሊዝኛ)
+      </button>
 
-    <!-- Search & Add Member -->
-    <div class="card">
-      <div class="between">
-        <b>ተማሪ ፈልገህ ጨምር</b>
-        <button class="sm" onclick="toggleNewStudentForm()">+ ያልተመዘገበ አዲስ</button>
-      </div>
-
-      <label>የሚጨመርበት ሚና</label>
-      <select id="addTargetRole">
-        <option value="CHILD">ልጅ (Child)</option>
-        <option value="FATHER">የቤተሰብ አባት (Father)</option>
-        <option value="MOTHER">የቤተሰብ እናት (Mother)</option>
-      </select>
-
-      <div class="pill-toggle">
-        <button id="scopeMine" class="active" onclick="setSearchScope('mine')">የአባቱ ልጆች ብቻ</button>
-        <button id="scopeAll" onclick="setSearchScope('all')">ሁሉም 2,275+ (ከሌላ አባት)</button>
-      </div>
-
-      <input id="stuSearch" style="margin-top:8px" placeholder="ስም፣ ስልክ ወይም WKU-GG ጻፍ..." oninput="renderSearchResults()">
-      <div id="searchResults" class="search-box hide"></div>
-
-      <!-- Inline New Unregistered Student Form -->
-      <div id="newStuBox" class="hide" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)">
-        <b style="font-size:13px">አዲስ ያልተመዘገበ ተማሪ መዝግብ</b>
-        <div class="grid2">
-          <div><label>ሙሉ ስም *</label><input id="nsName" placeholder="ሙሉ ስም"></div>
-          <div><label>ስልክ ቁጥር *</label><input id="nsPhone" inputmode="tel" placeholder="09..."></div>
-        </div>
-        <div class="grid2">
-          <div>
-            <label>ፆታ</label>
-            <select id="nsGender"><option value="M">ወንድ</option><option value="F">ሴት</option></select>
-          </div>
-          <div>
-            <label>የትምህርት ዘመን</label>
-            <select id="nsYear">
-              <option value="1ኛ / 1st Year">1ኛ ዓመት</option>
-              <option value="2ኛ / 2nd Year">2ኛ ዓመት</option>
-              <option value="3ኛ / 3rd Year">3ኛ ዓመት</option>
-              <option value="4ኛ / 4th Year">4ኛ ዓመት</option>
-              <option value="5ኛ / 5th Year">5ኛ ዓመት</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid2">
-          <div><label>ዲፓርትመንት</label><input id="nsDept" placeholder="ለምሳሌ CS / Freshman"></div>
-          <div><label>ብሎክ / ዶርም</label><input id="nsBlock" placeholder="ለምሳሌ 12/204"></div>
-        </div>
-        <div class="row" style="margin-top:8px">
-          <button class="primary sm" onclick="addNewUnregisteredStudent()">ወደ ቤተሰቡ ጨምር</button>
-          <button class="sm" onclick="toggleNewStudentForm()">ሰርዝ</button>
+      <div class="reg-card">
+        <div class="reg-title">ያልተመዘገበ ልጅ ካለ</div>
+        <div class="reg-sub">በፍለጋ ያልተገኘ አዲስ ተማሪ በቅድሚያ በዚህ የምዝገባ ፎርም እንዲመዘገብ ሊንኩን ይላኩለት፦</div>
+        <div class="row">
+          <a class="btn btn-amber btn-sm" style="flex:1" href="https://forms.gle/NKvYSvNEXd75ZvJi8" target="_blank" rel="noopener">የምዝገባ ፎርም ክፈት ↗</a>
+          <button class="btn btn-sm" onclick="copyRegLink()">ሊንኩን ቅዳ</button>
         </div>
       </div>
     </div>
+
+    <button class="btn btn-primary btn-block" id="submitBtn" onclick="submitFamilyForm()">
+      ቤተሰቡን አስቀምጥና ላክ
+    </button>
   </section>
 
-  <!-- TAB 3: SYNC -->
+  <!-- TAB 2: የተረጋገጡ / የተሞሉ ቤተሰቦች -->
+  <section id="tabSubmitted" class="hide">
+    <div class="between" style="margin-bottom:10px">
+      <b style="font-size:15px">የተሞሉ ቤተሰቦች (<span id="subCount">0</span>)</b>
+      <button class="btn btn-soft btn-sm" onclick="resetFormClean();switchTab('tabForm')">+ ሌላ ቤተሰብ ሙላ</button>
+    </div>
+    <div id="submittedList"></div>
+  </section>
+
+  <!-- TAB 3: ሲንክ -->
   <section id="tabSync" class="hide">
     <div class="card">
-      <div class="between" style="margin-bottom:8px">
-        <div>
-          <b>ወደ Master_Students መላኪያ (Sync)</b>
-          <div class="sub" id="lastPullTxt">መጨረሻ የወረደበት፡ —</div>
-        </div>
-      </div>
-      <div class="row wrap">
-        <button class="ok" style="flex:1" id="syncNowBtn" onclick="syncPendingNow()">☁️ ያልተላኩትን አሁን ላክ</button>
-        <button id="pullBtn" onclick="pullFreshData()">🔄 ዳታ ከMaster አድስ</button>
-      </div>
-      <div id="syncStatus" class="sub" style="margin-top:8px"></div>
+      <div style="font-weight:700;font-size:15px;margin-bottom:3px">ወደ Master_Students እና ቤተሰብ ታብ መላኪያ</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:12px" id="lastPullTxt">መጨረሻ የወረደበት፡ —</div>
+      <button class="btn btn-primary btn-block" id="syncNowBtn" onclick="syncPendingNow()">ያልተላኩትን አሁን ላክ</button>
+      <button class="btn btn-soft btn-block" style="margin-top:8px" id="pullBtn" onclick="pullFreshData()">አዲስ ዝርዝር ከMaster አድስ</button>
+      <div id="syncStatus" style="margin-top:10px;font-size:13px;font-weight:600"></div>
     </div>
-
-    <div class="card" style="padding:0" id="pendingList"></div>
+    <div class="section-head"><span class="section-title">ለመላክ የተዘጋጁ (Offline)</span></div>
+    <div id="pendingList"></div>
   </section>
 </main>
 
-<nav class="tabs hide" id="bottomNav">
-  <button id="navFamilies" class="active" onclick="switchTab('tabFamilies')">ቤተሰቦች</button>
-  <button id="navEditor" onclick="switchTab('tabEditor')">ማስተካከያ</button>
-  <button id="navSync" onclick="switchTab('tabSync')">ሲንክ (<span id="navPendCnt">0</span>)</button>
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav hide" id="bottomNav">
+  <button class="nav-item active" id="navForm" onclick="switchTab('tabForm')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    <span>ቤተሰብ ሙላ</span>
+  </button>
+  <button class="nav-item" id="navSubmitted" onclick="switchTab('tabSubmitted')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <span>የተሞሉ</span>
+  </button>
+  <button class="nav-item" id="navSync" onclick="switchTab('tabSync')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+    <span>ሲንክ</span>
+    <span class="nav-badge hide" id="navBadge">0</span>
+  </button>
 </nav>
 
+<!-- SMART BILINGUAL SEARCH PICKER -->
+<div class="backdrop hide" id="pickerModal" onclick="if(event.target===this)closePicker()">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="between">
+      <b id="pickerTitle" style="font-size:15.5px">ተማሪ ፈልግ</b>
+      <button class="btn btn-sm" onclick="closePicker()">ዝጋ</button>
+    </div>
+
+    <div class="seg-ctrl">
+      <button id="scopeMine" class="active" onclick="setSearchScope('mine')">የአባቱ ልጆች ብቻ</button>
+      <button id="scopeAll" onclick="setSearchScope('all')">ሌላ አባት ጋር ካለ (ሁሉም)</button>
+    </div>
+
+    <input id="pickerSearch" style="margin-top:8px" placeholder="በአማርኛ ወይም በእንግሊዝኛ ስም / ስልክ ይጻፉ (ምሳሌ: Abebe ወይም አበበ)..." oninput="renderPickerResults()">
+    <div style="font-size:11.5px;color:var(--muted);margin-top:4px">አማርኛ እና እንግሊዝኛ በድምጽ ያቀራርባል (ለምሳሌ ዳግም ↔ Dagim፣ ጽዮን ↔ Tsion)</div>
+
+    <div class="sheet-body" id="pickerResults"></div>
+  </div>
+</div>
+
 <script>
-// ✅ የአንተ ቀጥታ የApps Script Web App ሊንክ (ምንም ኢሜል አይጠይቅም!)
 const API_URL = "https://script.google.com/macros/s/AKfycbwp9BzXAvHYMpQw0RBl64VRBk-1FnbXqxj7OEpGk38g6vtAecj2Jdh19sAiEFDpUcUl/exec";
+const UNREGISTERED_FORM_URL = "https://forms.gle/NKvYSvNEXd75ZvJi8";
 
 const FATHERS = [
   "መሪጌታ ሰሎሞን","ቀሲስ ኃ/ኢየሱስ","ቀሲስ ቀለመወርቅ","ቀሲስ አብርሃም",
@@ -244,29 +293,147 @@ const FATHERS = [
   "ቀሲስ ታምሬ","ቀሲስ አበበ"
 ];
 
-const LS_KEY = "wku_gg_offline_v1";
+const LS_KEY = "wku_gg_leaders_v3";
 
+// ============================================================================
+// 🧠 አማርኛ ↔ እንግሊዝኛ አቀራራቢ ፍለጋ (Fast Ethiopian Phonetic Engine)
+// ============================================================================
+const ETH_SERIES = {
+  0x1200:["h",1], 0x1208:["l",0], 0x1210:["h",1], 0x1218:["m",0], 0x1220:["s",0],
+  0x1228:["r",0], 0x1230:["s",0], 0x1238:["sh",0],0x1240:["k",0], 0x1250:["k",0],
+  0x1260:["b",0], 0x1268:["v",0], 0x1270:["t",0], 0x1278:["ch",0],0x1280:["h",1],
+  0x1290:["n",0], 0x1298:["ny",0],0x12A0:["",1],  0x12A8:["k",0], 0x12B8:["h",0],
+  0x12C8:["w",0], 0x12D0:["",1],  0x12D8:["z",0], 0x12E0:["zh",0],0x12E8:["y",0],
+  0x12F0:["d",0], 0x12F8:["d",0], 0x1300:["j",0], 0x1308:["g",0], 0x1318:["g",0],
+  0x1320:["t",0], 0x1328:["ch",0],0x1330:["p",0], 0x1338:["ts",0],0x1340:["ts",0],
+  0x1348:["f",0], 0x1350:["p",0]
+};
+const ETH_LABIO = {
+  0x1248:"kwe",0x124A:"kwi",0x124B:"kwa",0x124C:"kwe",0x124D:"kw",
+  0x1258:"kwe",0x125A:"kwi",0x125B:"kwa",0x125C:"kwe",0x125D:"kw",
+  0x1288:"hwe",0x128A:"hwi",0x128B:"hwa",0x128C:"hwe",0x128D:"hw",
+  0x12B0:"kwe",0x12B2:"kwi",0x12B3:"kwa",0x12B4:"kwe",0x12B5:"kw",
+  0x12C0:"hwe",0x12C2:"hwi",0x12C3:"hwa",0x12C4:"hwe",0x12C5:"hw",
+  0x1310:"gwe",0x1312:"gwi",0x1313:"gwa",0x1314:"gwe",0x1315:"gw"
+};
+const VOWELS_NORM = ["e","u","i","a","e","","o","wa"];
+const VOWELS_A1   = ["a","u","i","a","e","e","o","wa"]; // ለ ሀ፣ ሐ፣ ኀ፣ አ፣ ዐ
+
+function amharicToLatin(str) {
+  let out = "";
+  for (let i = 0; i < str.length; i++) {
+    const cp = str.charCodeAt(i);
+    if (cp >= 0x1200 && cp <= 0x135A) {
+      if (ETH_LABIO[cp]) { out += ETH_LABIO[cp]; continue; }
+      const base = cp & ~7;
+      const ord = cp & 7;
+      const info = ETH_SERIES[base];
+      if (info) {
+        out += info[0] + (info[1] ? VOWELS_A1[ord] : VOWELS_NORM[ord]);
+      }
+    } else {
+      out += str[i];
+    }
+  }
+  return out;
+}
+
+function normalizeLatin(str) {
+  let s = amharicToLatin(String(str || "")).toLowerCase();
+  s = s.replace(/[^a-z0-9\s]/g, " ")
+       .replace(/ph/g, "f")
+       .replace(/th/g, "t")
+       .replace(/dh/g, "d")
+       .replace(/tz/g, "ts")
+       .replace(/tch/g, "ch")
+       .replace(/gn/g, "ny")
+       .replace(/q/g, "k")
+       .replace(/c(?!h)/g, "k")
+       .replace(/x/g, "t")
+       .replace(/v/g, "b")
+       .replace(/([a-z])\1+/g, "$1")
+       .replace(/\s+/g, " ").trim();
+  return s;
+}
+
+// የድምጽ አጽም (Consonant Skeleton) — ለምሳሌ ዳግም=dgm, Dagim=dgm, ጽዮን=tsn, Tsion=tsn, ዮሐንስ=yhns, Yohannes=yhns
+function toPhoneticWord(w) {
+  if (!w) return "";
+  if (/^\d+$/.test(w)) return w;
+  let lead = w[0];
+  if (lead === "i") lead = "e";
+  else if (lead === "u") lead = "o";
+  const rest = w.slice(1).replace(/[aeiouy]/g, "");
+  return (lead + rest).replace(/([a-z])\1+/g, "$1");
+}
+
+function buildPhoneticPack(rawText) {
+  const raw = String(rawText || "").toLowerCase();
+  const latin = normalizeLatin(rawText);
+  const words = latin ? latin.split(" ") : [];
+  const skelWords = words.map(toPhoneticWord);
+  return { raw, latin, words, skel: skelWords.join(" "), skelWords };
+}
+
+function matchPhonetic(studentPack, queryPack) {
+  if (!queryPack.words.length) return 1;
+  let score = 0;
+
+  for (let i = 0; i < queryPack.words.length; i++) {
+    const qw = queryPack.words[i];
+    const qSkel = queryPack.skelWords[i];
+    let bestWordScore = 0;
+
+    // 1. ቀጥታ የስልክ ወይም የፊደል ተዛምዶ
+    if (studentPack.raw.includes(qw)) bestWordScore = Math.max(bestWordScore, 90);
+
+    // 2. በእያንዳንዱ የስም ቃል ላይ በላቲንና በድምጽ አጽም (Amharic ↔ English) መፈተሽ
+    for (let j = 0; j < studentPack.words.length; j++) {
+      const sw = studentPack.words[j];
+      const sSkel = studentPack.skelWords[j];
+
+      if (sw.startsWith(qw)) bestWordScore = Math.max(bestWordScore, 100);
+      else if (sw.includes(qw)) bestWordScore = Math.max(bestWordScore, 75);
+
+      if (qSkel.length >= 2) {
+        if (sSkel === qSkel) bestWordScore = Math.max(bestWordScore, 95);
+        else if (sSkel.startsWith(qSkel)) bestWordScore = Math.max(bestWordScore, 85);
+        else if (sSkel.includes(qSkel)) bestWordScore = Math.max(bestWordScore, 60);
+      } else if (qSkel.length === 1 && sSkel.startsWith(qSkel)) {
+        bestWordScore = Math.max(bestWordScore, 50);
+      }
+    }
+
+    if (bestWordScore === 0) return 0; // ሁሉም የተጻፉ ቃላት መገኘት አለባቸው
+    score += bestWordScore;
+  }
+  return score;
+}
+
+// ============================================================================
+// APP STATE
+// ============================================================================
 let state = {
-  auth: null,           // { father, pin, role }
+  auth: null,
   activeFather: "",
-  rows: [],             // compact tuples from Master_Students
-  searchIndex: [],      // pre-built lowercase strings for <5ms search
-  pending: [],          // [{ targetFather, famCode, members, savedAt }]
+  rows: [],
+  phoneticIndex: [],
+  confirmed: {},
+  pending: [],
   lastPull: 0
 };
 
-let editor = { famCode: "", father: null, mother: null, children: [] };
+let form = { editFamCode: "", father: null, mother: null, children: [] };
+let pickerRole = "CHILD";
 let searchScope = "mine";
 
-// ---- INIT ----
 (function init() {
   if (localStorage.getItem("wku_theme") === "dark") {
     document.documentElement.setAttribute("data-theme", "dark");
-    document.getElementById("themeBtn").textContent = "☀️";
   }
   const sel = document.getElementById("loginFather");
   FATHERS.forEach(f => sel.add(new Option(f, f)));
-  sel.add(new Option("🔑 ዋና አስተዳዳሪ (ALL_ADMIN)", "ALL_ADMIN"));
+  sel.add(new Option("ዋና አስተዳዳሪ (ALL_ADMIN)", "ALL_ADMIN"));
 
   const admSel = document.getElementById("adminFatherSelect");
   FATHERS.forEach(f => admSel.add(new Option(f, f)));
@@ -281,7 +448,9 @@ let searchScope = "mine";
       const parsed = JSON.parse(saved);
       if (parsed && parsed.auth && Array.isArray(parsed.rows)) {
         state = parsed;
-        buildSearchIndex();
+        if (!state.confirmed) state.confirmed = {};
+        if (!state.pending) state.pending = [];
+        rebuildPhoneticIndex();
         enterApp();
       }
     } catch (e) {}
@@ -289,27 +458,24 @@ let searchScope = "mine";
 })();
 
 function saveState() {
-  const { searchIndex, ...toStore } = state;
+  const { phoneticIndex, ...toStore } = state;
   localStorage.setItem(LS_KEY, JSON.stringify(toStore));
 }
 
-function buildSearchIndex() {
-  state.searchIndex = state.rows.map(r =>
-    (r[0] + " " + r[1] + " " + r[2] + " " + r[4] + " " + r[8]).toLowerCase()
-  );
+function rebuildPhoneticIndex() {
+  state.phoneticIndex = state.rows.map(r => buildPhoneticPack(r[1] + " " + r[2] + " " + r[0]));
 }
 
 function updateNetBadge() {
   const el = document.getElementById("netBadge");
-  if (navigator.onLine) { el.textContent = "ኦንላይን"; el.className = "badge ok"; }
-  else { el.textContent = "ኦፍላይን"; el.className = "badge warn"; }
+  if (navigator.onLine) { el.textContent = "ኦንላይን"; el.className = "status-dot"; }
+  else { el.textContent = "ኦፍላይን"; el.className = "status-dot off"; }
 }
 
 function toggleTheme() {
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
   document.documentElement.setAttribute("data-theme", isDark ? "" : "dark");
   localStorage.setItem("wku_theme", isDark ? "light" : "dark");
-  document.getElementById("themeBtn").textContent = isDark ? "🌙" : "☀️";
 }
 
 function toast(msg) {
@@ -317,14 +483,21 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.remove("hide");
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.add("hide"), 3200);
+  toast._t = setTimeout(() => t.classList.add("hide"), 3300);
 }
 
-function esc(s) {
-  return String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function initials(name) { const p = String(name || "").trim().split(/\s+/); return ((p[0] || "?")[0] + (p[1] ? p[1][0] : "")).toUpperCase(); }
+
+function copyRegLink() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(UNREGISTERED_FORM_URL).then(() => toast("የምዝገባ ሊንኩ ተቀድቷል"));
+  } else {
+    prompt("ሊንኩን ቅዱት፡", UNREGISTERED_FORM_URL);
+  }
 }
 
-// ---- AUTH & PULL (credentials: 'omit' = ምንም የጎግል ኢሜል ግጭት የለም!) ----
+// ---- AUTH & PULL ----
 async function doLogin() {
   const father = document.getElementById("loginFather").value;
   const pin = document.getElementById("loginPin").value.trim();
@@ -333,7 +506,7 @@ async function doLogin() {
   if (!pin) { msg.textContent = "PIN ያስገቡ"; return; }
 
   const btn = document.getElementById("loginBtn");
-  btn.disabled = true; btn.textContent = "በመጫን ላይ...";
+  btn.disabled = true; btn.textContent = "በማውረድ ላይ...";
   try {
     const url = API_URL + "?action=pull&father=" + encodeURIComponent(father) + "&pin=" + encodeURIComponent(pin);
     const res = await fetch(url, { method: "GET", credentials: "omit", redirect: "follow" });
@@ -343,38 +516,40 @@ async function doLogin() {
     state.auth = { father, pin, role: data.role };
     state.activeFather = data.father || FATHERS[0];
     state.rows = data.rows || [];
+    state.confirmed = data.confirmed || {};
     state.lastPull = Date.now();
     if (!Array.isArray(state.pending)) state.pending = [];
-    buildSearchIndex();
+    rebuildPhoneticIndex();
     saveState();
     enterApp();
-    toast("✅ " + state.rows.length + " ተማሪዎች ኦፍላይን ተቀምጠዋል!");
+    toast(state.rows.length + " ተማሪዎች ኦፍላይን ተቀምጠዋል");
   } catch (err) {
-    msg.textContent = "የኔትወርክ ስህተት፡ ኢንተርኔት ያረጋግጡ (" + err.message + ")";
+    msg.textContent = "የኔትወርክ ስህተት — ኢንተርኔት ያረጋግጡ";
   } finally {
-    btn.disabled = false; btn.textContent = "ግባና ዳታ አውርድ";
+    btn.disabled = false; btn.textContent = "ግባና ዝርዝሩን አውርድ";
   }
 }
 
 async function pullFreshData() {
-  if (!navigator.onLine) { toast("🟠 ኦፍላይን ነህ፤ ኢንተርኔት ሲመጣ ሞክር"); return; }
+  if (!navigator.onLine) { toast("ኦፍላይን ነዎት"); return; }
   const btn = document.getElementById("pullBtn");
   btn.disabled = true; btn.textContent = "በማደስ ላይ...";
   try {
     const url = API_URL + "?action=pull&father=" + encodeURIComponent(state.auth.father) + "&pin=" + encodeURIComponent(state.auth.pin);
     const res = await fetch(url, { method: "GET", credentials: "omit", redirect: "follow" });
     const data = await res.json();
-    if (!data.ok) { toast("❌ " + (data.error || "ስህተት")); return; }
+    if (!data.ok) { toast(data.error || "ስህተት"); return; }
     state.rows = data.rows || [];
+    state.confirmed = data.confirmed || {};
     state.lastPull = Date.now();
-    buildSearchIndex();
+    rebuildPhoneticIndex();
     saveState();
     renderAll();
-    toast("✅ " + state.rows.length + " ተማሪዎች ዘምነዋል!");
+    toast("አዲስ ዝርዝር ወርዷል (" + state.rows.length + ")");
   } catch (err) {
-    toast("❌ ማደስ አልተቻለም: " + err.message);
+    toast("ማደስ አልተቻለም");
   } finally {
-    btn.disabled = false; btn.textContent = "🔄 ዳታ ከMaster አድስ";
+    btn.disabled = false; btn.textContent = "አዲስ ዝርዝር ከMaster አድስ";
   }
 }
 
@@ -387,12 +562,12 @@ function enterApp() {
   const isAdmin = state.auth.role === "ADMIN";
   document.getElementById("adminBar").classList.toggle("hide", !isAdmin);
   if (isAdmin) document.getElementById("adminFatherSelect").value = state.activeFather;
-
+  resetFormClean();
   renderAll();
 }
 
 function logout() {
-  if (state.pending.length > 0 && !confirm("ያልተላኩ " + state.pending.length + " ቤተሰቦች አሉ! እርግጠኛ ነህ መውጣት ትፈልጋለህ?")) return;
+  if (state.pending.length > 0 && !confirm("ያልተላኩ " + state.pending.length + " ቤተሰቦች አሉ! መውጣት ይፈልጋሉ?")) return;
   localStorage.removeItem(LS_KEY);
   location.reload();
 }
@@ -400,334 +575,366 @@ function logout() {
 function switchFather(f) {
   state.activeFather = f;
   saveState();
+  resetFormClean();
   renderAll();
 }
 
 function switchTab(id) {
-  ["tabFamilies","tabEditor","tabSync"].forEach(t => document.getElementById(t).classList.toggle("hide", t !== id));
-  document.getElementById("navFamilies").classList.toggle("active", id === "tabFamilies");
-  document.getElementById("navEditor").classList.toggle("active", id === "tabEditor");
+  ["tabForm","tabSubmitted","tabSync"].forEach(t => document.getElementById(t).classList.toggle("hide", t !== id));
+  document.getElementById("navForm").classList.toggle("active", id === "tabForm");
+  document.getElementById("navSubmitted").classList.toggle("active", id === "tabSubmitted");
   document.getElementById("navSync").classList.toggle("active", id === "tabSync");
+  if (id === "tabSubmitted") renderSubmittedList();
   if (id === "tabSync") renderSyncTab();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderAll() {
-  document.getElementById("hdrSub").textContent = state.activeFather + (state.auth.role === "ADMIN" ? " (Admin)" : "");
-  document.getElementById("stPending").textContent = state.pending.length;
-  document.getElementById("navPendCnt").textContent = state.pending.length;
-  renderFamilies();
+  document.getElementById("hdrSub").textContent = state.activeFather;
+  const fIdx = FATHERS.indexOf(state.activeFather);
+  const mineCnt = state.rows.filter(r => r[7] === fIdx).length;
+  document.getElementById("fatherCountChip").textContent = mineCnt + " የአባቱ ልጆች";
+
+  const nb = document.getElementById("navBadge");
+  nb.textContent = state.pending.length;
+  nb.classList.toggle("hide", state.pending.length === 0);
+
+  renderForm();
+  renderSubmittedList();
   renderSyncTab();
 }
 
-// ---- TAB 1: FAMILIES LIST ----
-function renderFamilies() {
-  const fIdx = FATHERS.indexOf(state.activeFather);
-  const q = (document.getElementById("famFilter").value || "").trim().toLowerCase();
-  const famMap = {};
-  let totalMine = 0;
-
-  for (let i = 0; i < state.rows.length; i++) {
-    const r = state.rows[i];
-    if (r[7] !== fIdx) continue;
-    totalMine++;
-    const fc = r[8] || "ያልተመደበ";
-    if (!famMap[fc]) famMap[fc] = { code: fc, father: "", mother: "", kids: 0, all: [] };
-    famMap[fc].all.push(r);
-    const role = r[9] || "";
-    if (role.includes("የቤተሰብ አባት")) famMap[fc].father = r[1];
-    else if (role.includes("የቤተሰብ እናት")) famMap[fc].mother = r[1];
-    else famMap[fc].kids++;
-  }
-
-  const codes = Object.keys(famMap).sort((a,b) => {
-    if (a === "GC-GROUP") return 1;
-    if (b === "GC-GROUP") return -1;
-    const na = parseInt((a.match(/\d+/)||["9999"])[0],10);
-    const nb = parseInt((b.match(/\d+/)||["9999"])[0],10);
-    return na !== nb ? na - nb : a.localeCompare(b);
-  });
-
-  const famOnlyCount = codes.filter(c => c !== "GC-GROUP" && c !== "ያልተመደበ").length;
-  document.getElementById("stTotal").textContent = totalMine;
-  document.getElementById("stFams").textContent = famOnlyCount;
-
-  const container = document.getElementById("familiesList");
-  const filtered = codes.filter(c => {
-    if (!q) return true;
-    const fm = famMap[c];
-    return c.toLowerCase().includes(q) || fm.father.toLowerCase().includes(q) || fm.mother.toLowerCase().includes(q) || fm.all.some(r => r[1].toLowerCase().includes(q));
-  });
-
-  if (!filtered.length) {
-    container.innerHTML = '<div class="list-item sub">ምንም ቤተሰብ አልተገኘም</div>';
-    return;
-  }
-
-  container.innerHTML = filtered.map(c => {
-    const fm = famMap[c];
-    const isPending = state.pending.some(p => p.famCode === c && p.targetFather === state.activeFather);
-    const kidClass = fm.kids > 8 ? "warn" : "ok";
-    return `<div class="list-item clickable" onclick="openFamily('${esc(c)}')">
-      <div>
-        <div><b>${esc(c)}</b> ${isPending ? '<span class="badge warn">ያልተላከ</span>' : ''}</div>
-        <div class="sub">አባት: ${esc(fm.father || "—")} · እናት: ${esc(fm.mother || "—")}</div>
-      </div>
-      <div style="text-align:right">
-        <span class="badge ${kidClass}">${fm.kids} ልጆች</span>
-        <div class="sub">ጠቅላላ ${fm.all.length}</div>
-      </div>
-    </div>`;
-  }).join("");
+// ---- TAB 1: CLEAN FAMILY ENTRY FORM ----
+function resetFormClean() {
+  form = { editFamCode: "", father: null, mother: null, children: [] };
+  renderForm();
 }
 
-// ---- TAB 2: EDITOR ----
-function openFamily(famCode) {
-  const fIdx = FATHERS.indexOf(state.activeFather);
-  editor = { famCode, father: null, mother: null, children: [] };
+function renderForm() {
+  const isEdit = !!form.editFamCode;
+  document.getElementById("formBannerTitle").textContent = isEdit ? ("ማስተካከያ — " + form.editFamCode) : (state.activeFather + " · ቤተሰብ መሙያ");
+  document.getElementById("formBannerSub").textContent = isEdit
+    ? "የተሞላውን ቤተሰብ እያስተካከሉ ነው"
+    : "አባት፣ እናት እና ልጆችዎን ይምረጡ — የቤተሰብ መለያ (FAM) ሲላክ በራሱ ይሰጣል";
+  document.getElementById("cancelEditBtn").classList.toggle("hide", !isEdit);
+  document.getElementById("childCnt").textContent = form.children.length;
 
-  for (let i = 0; i < state.rows.length; i++) {
-    const r = state.rows[i];
-    if (r[7] !== fIdx || (r[8] || "ያልተመደበ") !== famCode) continue;
-    const obj = tupleToObj(r);
-    const role = r[9] || "";
-    if (role.includes("የቤተሰብ አባት") && !editor.father) editor.father = obj;
-    else if (role.includes("የቤተሰብ እናት") && !editor.mother) editor.mother = obj;
-    else editor.children.push(obj);
-  }
-  document.getElementById("edTitle").textContent = "ማስተካከያ — " + famCode;
-  document.getElementById("edFamCode").value = famCode === "ያልተመደበ" ? "" : famCode;
-  renderEditor();
-  switchTab("tabEditor");
+  document.getElementById("slotFather").innerHTML = form.father
+    ? personRowHtml(form.father, "form.father=null;renderForm()")
+    : `<div class="empty-slot" onclick="openPicker('FATHER')"><span>የቤተሰብ አባት ስም ፈልገህ ምረጥ</span><span class="chip ok">ፈልግ</span></div>`;
+
+  document.getElementById("slotMother").innerHTML = form.mother
+    ? personRowHtml(form.mother, "form.mother=null;renderForm()")
+    : `<div class="empty-slot" onclick="openPicker('MOTHER')"><span>የቤተሰብ እናት ስም ፈልገሽ ምረጪ</span><span class="chip ok">ፈልግ</span></div>`;
+
+  document.getElementById("slotChildren").innerHTML = form.children.length
+    ? form.children.map((c, idx) => personRowHtml(c, `form.children.splice(${idx},1);renderForm()`, idx + 1)).join("")
+    : `<div style="text-align:center;padding:12px 6px;color:var(--muted);font-size:13px">ልጆችዎን ከታች ፈልገው ይጨምሩ</div>`;
 }
 
-function openNewFamily() {
-  let maxN = 200;
-  state.rows.forEach(r => {
-    const m = String(r[8]||"").match(/^FAM-0?(\d+)$/i);
-    if (m) { const n = parseInt(m[1],10); if (n > maxN) maxN = n; }
-  });
-  editor = { famCode: "FAM-" + (maxN + 1), father: null, mother: null, children: [] };
-  document.getElementById("edTitle").textContent = "አዲስ ቤተሰብ መፍጠር";
-  document.getElementById("edFamCode").value = editor.famCode;
-  renderEditor();
-  switchTab("tabEditor");
+function personRowHtml(p, onRemove, num) {
+  const isF = p.gender === "F";
+  return `<div class="person-row">
+    <div class="p-ava ${isF ? 'f' : ''}">${esc(initials(p.name))}</div>
+    <div class="p-info">
+      <div class="p-name">${num ? (num + ". ") : ""}${esc(p.name)}</div>
+      <div class="p-sub">${esc(p.phone || "-")} · ${esc(p.dept || "-")} · ${esc(p.year || "-")}</div>
+    </div>
+    <button class="rm-btn" onclick="${onRemove}" aria-label="አንሳ">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>`;
 }
 
-function tupleToObj(r) {
-  return { id: r[0], name: r[1], phone: r[2], gender: r[3], dept: r[4], year: r[5], block: r[6], fatherIdx: r[7], famId: r[8], isOromo: r[10] };
+// ---- PICKER WITH AMHARIC ↔ ENGLISH PHONETIC SEARCH ----
+function openPicker(role) {
+  pickerRole = role;
+  searchScope = "mine";
+  document.getElementById("scopeMine").classList.add("active");
+  document.getElementById("scopeAll").classList.remove("active");
+
+  const titles = { FATHER: "የቤተሰብ አባት ፈልግ", MOTHER: "የቤተሰብ እናት ፈልግ", CHILD: "ልጅ ፈልገህ ጨምር" };
+  document.getElementById("pickerTitle").textContent = titles[role];
+  document.getElementById("pickerSearch").value = "";
+  document.getElementById("pickerModal").classList.remove("hide");
+  setTimeout(() => document.getElementById("pickerSearch").focus(), 90);
+  renderPickerResults();
 }
 
-function renderEditor() {
-  document.getElementById("edChildCount").textContent = editor.children.length;
-  document.getElementById("edOver8").classList.toggle("hide", editor.children.length <= 8);
-
-  document.getElementById("slotFather").innerHTML = editor.father
-    ? `<div class="slot"><div><b>${esc(editor.father.name)}</b><div class="sub">${esc(editor.father.phone)} · ${esc(editor.father.year)}</div></div><button class="danger sm" onclick="editor.father=null;renderEditor()">አንሳ</button></div>`
-    : `<div class="slot sub">አልተመረጠም — ከታች ፈልገህ ጨምር</div>`;
-
-  document.getElementById("slotMother").innerHTML = editor.mother
-    ? `<div class="slot"><div><b>${esc(editor.mother.name)}</b><div class="sub">${esc(editor.mother.phone)} · ${esc(editor.mother.year)}</div></div><button class="danger sm" onclick="editor.mother=null;renderEditor()">አንሳ</button></div>`
-    : `<div class="slot sub">አልተመረጠችም — ከታች ፈልገህ ጨምር</div>`;
-
-  document.getElementById("slotChildren").innerHTML = editor.children.length
-    ? editor.children.map((c, idx) => `<div class="slot">
-        <div><b>${idx + 1}. ${esc(c.name)}</b> ${!c.id ? '<span class="badge warn">አዲስ</span>' : ''}
-        <div class="sub">${esc(c.phone)} · ${esc(c.dept)} · ${esc(c.year)}</div></div>
-        <button class="danger sm" onclick="editor.children.splice(${idx},1);renderEditor()">አንሳ</button>
-      </div>`).join("")
-    : `<div class="slot sub">ገና ልጅ አልተጨመረም</div>`;
-}
+function closePicker() { document.getElementById("pickerModal").classList.add("hide"); }
 
 function setSearchScope(sc) {
   searchScope = sc;
   document.getElementById("scopeMine").classList.toggle("active", sc === "mine");
   document.getElementById("scopeAll").classList.toggle("active", sc === "all");
-  renderSearchResults();
+  renderPickerResults();
 }
 
-function renderSearchResults() {
-  const q = (document.getElementById("stuSearch").value || "").trim().toLowerCase();
-  const box = document.getElementById("searchResults");
-  if (q.length < 2) { box.classList.add("hide"); box.innerHTML = ""; return; }
-
+function renderPickerResults() {
+  const qRaw = (document.getElementById("pickerSearch").value || "").trim();
+  const box = document.getElementById("pickerResults");
   const myIdx = FATHERS.indexOf(state.activeFather);
-  const matches = [];
+  const qPack = buildPhoneticPack(qRaw);
+
+  const scored = [];
   for (let i = 0; i < state.rows.length; i++) {
-    if (searchScope === "mine" && state.rows[i][7] !== myIdx) continue;
-    if (state.searchIndex[i].includes(q)) {
-      matches.push(i);
-      if (matches.length >= 25) break;
+    const r = state.rows[i];
+    if (searchScope === "mine" && r[7] !== myIdx) continue;
+    // አባት ስትፈልግ ወንድ ቅድሚያ፣ እናት ስትፈልግ ሴት ቅድሚያ
+    if (!qRaw) {
+      if (pickerRole === "FATHER" && r[3] === "F") continue;
+      if (pickerRole === "MOTHER" && r[3] === "M") continue;
+      scored.push({ idx: i, sc: 1 });
+      if (scored.length >= 30) break;
+      continue;
+    }
+    const sc = matchPhonetic(state.phoneticIndex[i], qPack);
+    if (sc > 0) {
+      let bonus = 0;
+      if (pickerRole === "FATHER" && r[3] === "M") bonus = 5;
+      if (pickerRole === "MOTHER" && r[3] === "F") bonus = 5;
+      scored.push({ idx: i, sc: sc + bonus });
     }
   }
 
-  box.classList.remove("hide");
-  if (!matches.length) {
-    box.innerHTML = '<div class="list-item sub">አልተገኘም — ከላይ "+ ያልተመዘገበ አዲስ" የሚለውን ተጫን</div>';
+  scored.sort((a, b) => b.sc - a.sc);
+  const top = scored.slice(0, 30);
+
+  if (!top.length) {
+    box.innerHTML = `<div style="text-align:center;padding:18px 8px">
+      <div style="color:var(--muted);margin-bottom:10px">«${esc(qRaw)}» በ${searchScope === 'mine' ? esc(state.activeFather) : 'ዋናው'} ዝርዝር ውስጥ አልተገኘም።</div>
+      ${searchScope === "mine" ? '<button class="btn btn-soft btn-sm" style="margin-bottom:10px" onclick="setSearchScope(\'all\')">ሌላ አባት ጋር ካለ ከሁሉም ፈልግ</button>' : ''}
+      <div class="reg-card" style="text-align:left">
+        <div class="reg-title">ተማሪው አልተመዘገበም?</div>
+        <div class="reg-sub">በግቢ ጉባኤው የምዝገባ ፎርም እንዲመዘገብ ሊንኩን ይላኩለት፦</div>
+        <div class="row">
+          <a class="btn btn-amber btn-sm" style="flex:1" href="${UNREGISTERED_FORM_URL}" target="_blank" rel="noopener">ፎርሙን ክፈት ↗</a>
+          <button class="btn btn-sm" onclick="copyRegLink()">ሊንኩን ቅዳ</button>
+        </div>
+      </div>
+    </div>`;
     return;
   }
 
-  box.innerHTML = matches.map(idx => {
-    const r = state.rows[idx];
-    const otherFather = (r[7] !== myIdx && r[7] >= 0) ? FATHERS[r[7]] : "";
+  const pickedIds = new Set([
+    form.father && form.father.id,
+    form.mother && form.mother.id,
+    ...form.children.map(c => c.id)
+  ].filter(Boolean));
+
+  box.innerHTML = top.map(item => {
+    const r = state.rows[item.idx];
+    const isF = r[3] === "F";
+    const otherF = (r[7] !== myIdx && r[7] >= 0) ? FATHERS[r[7]] : "";
     const lockedOromo = (r[10] === 1 && r[7] === 13 && myIdx !== 13 && state.auth.role !== "ADMIN");
-    return `<div class="list-item">
-      <div>
-        <div><b>${esc(r[1])}</b> <span class="sub">(${r[3] === "F" ? "ሴ" : "ወ"})</span></div>
-        <div class="sub">${esc(r[2])} · ${esc(r[4])} · ${esc(r[8] || "ያልተመደበ")}${otherFather ? ' · <b style="color:var(--warn)">ከ'+esc(otherFather)+'</b>' : ''}</div>
+    const alreadyPicked = pickedIds.has(r[0]);
+
+    return `<div class="person-row" style="background:var(--bg);border:1px solid var(--border)">
+      <div class="p-ava ${isF ? 'f' : ''}">${esc(initials(r[1]))}</div>
+      <div class="p-info">
+        <div class="p-name">${esc(r[1])}</div>
+        <div class="p-sub">${esc(r[2] || "-")} · ${esc(r[4] || "-")} · ${esc(r[5] || "-")}${otherF ? ' · <b style="color:var(--amber)">'+esc(otherF)+'</b>' : ''}</div>
       </div>
       ${lockedOromo
-        ? '<span class="badge danger">Oromo 🔒</span>'
-        : `<button class="primary sm" onclick="pickStudent(${idx})">+ ጨምር</button>`}
+        ? '<span class="chip danger">Oromo</span>'
+        : alreadyPicked
+          ? '<span class="chip ok">ተመርጧል</span>'
+          : `<button class="btn btn-primary btn-sm" onclick="pickStudent(${item.idx})">ምረጥ</button>`}
     </div>`;
   }).join("");
 }
 
 function pickStudent(rowIdx) {
-  const obj = tupleToObj(state.rows[rowIdx]);
-  const role = document.getElementById("addTargetRole").value;
+  const r = state.rows[rowIdx];
+  const obj = { id: r[0], name: r[1], phone: r[2], gender: r[3], dept: r[4], year: r[5], block: r[6], fatherIdx: r[7], famId: r[8] };
 
-  // ድግግሞሽ መከላከል በዚሁ ቤተሰብ ውስጥ
-  if (editor.father && editor.father.id === obj.id) editor.father = null;
-  if (editor.mother && editor.mother.id === obj.id) editor.mother = null;
-  editor.children = editor.children.filter(c => c.id !== obj.id);
+  if (form.father && form.father.id === obj.id) form.father = null;
+  if (form.mother && form.mother.id === obj.id) form.mother = null;
+  form.children = form.children.filter(c => c.id !== obj.id);
 
-  if (role === "FATHER") editor.father = obj;
-  else if (role === "MOTHER") editor.mother = obj;
-  else editor.children.push(obj);
-
-  document.getElementById("stuSearch").value = "";
-  document.getElementById("searchResults").classList.add("hide");
-  renderEditor();
-  toast("✅ " + obj.name + " ተጨምሯል");
+  if (pickerRole === "FATHER") { form.father = obj; closePicker(); }
+  else if (pickerRole === "MOTHER") { form.mother = obj; closePicker(); }
+  else {
+    form.children.push(obj);
+    document.getElementById("pickerSearch").value = "";
+    document.getElementById("pickerSearch").focus();
+    renderPickerResults();
+  }
+  renderForm();
+  toast(obj.name + " ተመርጧል");
 }
 
-function toggleNewStudentForm() {
-  document.getElementById("newStuBox").classList.toggle("hide");
-}
-
-function addNewUnregisteredStudent() {
-  const name = document.getElementById("nsName").value.trim();
-  const phone = document.getElementById("nsPhone").value.trim();
-  if (!name || phone.replace(/\D/g,"").length < 9) { toast("⚠️ ሙሉ ስም እና ትክክለኛ ስልክ ያስገቡ"); return; }
-
-  const blockRaw = document.getElementById("nsBlock").value.trim().split("/");
-  const obj = {
-    id: "",
-    name, phone,
-    gender: document.getElementById("nsGender").value,
-    year: document.getElementById("nsYear").value,
-    dept: document.getElementById("nsDept").value.trim() || "-",
-    block: blockRaw[0] || "",
-    dorm: blockRaw[1] || ""
-  };
-
-  const role = document.getElementById("addTargetRole").value;
-  if (role === "FATHER") editor.father = obj;
-  else if (role === "MOTHER") editor.mother = obj;
-  else editor.children.push(obj);
-
-  ["nsName","nsPhone","nsDept","nsBlock"].forEach(id => document.getElementById(id).value = "");
-  toggleNewStudentForm();
-  renderEditor();
-  toast("✅ አዲስ ተማሪ " + name + " ተጨምሯል");
-}
-
-function saveFamilyLocal() {
-  const famCode = document.getElementById("edFamCode").value.trim().toUpperCase();
-  if (!famCode) { toast("⚠️ የቤተሰብ መለያ (Family ID) ያስገቡ"); return; }
+// ---- SUBMIT & SYNC ----
+async function submitFamilyForm() {
+  if (!form.father && !form.mother) {
+    toast("እባክዎ ቢያንስ የቤተሰብ አባት ወይም እናት ይምረጡ");
+    return;
+  }
 
   const members = [];
-  if (editor.father) members.push({ ...editor.father, role: "የቤተሰብ አባት (Father)" });
-  if (editor.mother) members.push({ ...editor.mother, role: "የቤተሰብ እናት (Mother)" });
-  editor.children.forEach(c => {
-    const is1st = String(c.year||"").includes("1ኛ") || String(c.year||"").toLowerCase().includes("1st");
+  if (form.father) members.push({ ...form.father, role: "የቤተሰብ አባት (Father)" });
+  if (form.mother) members.push({ ...form.mother, role: "የቤተሰብ እናት (Mother)" });
+  form.children.forEach(c => {
+    const is1st = String(c.year || "").includes("1ኛ") || String(c.year || "").toLowerCase().includes("1st");
     members.push({ ...c, role: is1st ? "አባል (1ኛ ዓመት ልጅ)" : "አባል (ነባር ልጅ)" });
   });
-  if (!members.length) { toast("⚠️ ቢያንስ 1 አባል ይጨምሩ"); return; }
 
-  // 1. Update local offline rows immediately
-  const myIdx = FATHERS.indexOf(state.activeFather);
-  members.forEach(m => {
-    const idx = m.id ? state.rows.findIndex(r => r[0] === m.id) : -1;
-    if (idx >= 0) {
-      state.rows[idx][7] = myIdx;
-      state.rows[idx][8] = famCode;
-      state.rows[idx][9] = m.role;
-    } else {
-      state.rows.push(["", m.name, m.phone, m.gender || "M", m.dept || "-", m.year || "ነባር", m.block || "", myIdx, famCode, m.role, myIdx === 13 ? 1 : 0]);
-    }
-  });
-  buildSearchIndex();
+  const batch = {
+    targetFather: state.activeFather,
+    famCode: form.editFamCode || "",
+    autoAssignId: !form.editFamCode, // ✅ አዲስ ሲሆን ሰርቨሩ ራሱ የአባቱን ነጻ FAM-xxx ይሰጠዋል!
+    leaderLabel: (form.father ? form.father.name : "") + (form.mother ? (" / " + form.mother.name) : ""),
+    members,
+    savedAt: Date.now()
+  };
 
-  // 2. Replace or push into pending queue
-  const pIdx = state.pending.findIndex(p => p.famCode === famCode && p.targetFather === state.activeFather);
-  const batch = { targetFather: state.activeFather, famCode, members, savedAt: Date.now() };
-  if (pIdx >= 0) state.pending[pIdx] = batch;
-  else state.pending.push(batch);
+  if (form.editFamCode) {
+    const idx = state.pending.findIndex(p => p.famCode === form.editFamCode && p.targetFather === state.activeFather);
+    if (idx >= 0) state.pending[idx] = batch;
+    else state.pending.push(batch);
+  } else {
+    state.pending.push(batch);
+  }
 
   saveState();
   renderAll();
-  switchTab("tabFamilies");
-  toast("💾 " + famCode + " በስልኩ ተቀምጧል — ሲንክ ላይ ይላኩ");
-}
 
-// ---- TAB 3: SYNC ----
-function renderSyncTab() {
-  document.getElementById("lastPullTxt").textContent = state.lastPull
-    ? "መጨረሻ የወረደበት፡ " + new Date(state.lastPull).toLocaleString()
-    : "መጨረሻ የወረደበት፡ —";
-
-  const list = document.getElementById("pendingList");
-  if (!state.pending.length) {
-    list.innerHTML = '<div class="list-item sub">✅ ሁሉም ተልኳል — ያልተላከ መረጃ የለም</div>';
-    return;
+  if (navigator.onLine) {
+    const ok = await syncPendingNow();
+    if (ok) resetFormClean();
+  } else {
+    resetFormClean();
+    toast("ኦፍላይን ተቀምጧል — ኢንተርኔት ሲመጣ በራሱ ይላካል");
   }
-  list.innerHTML = state.pending.map((p, i) => `<div class="list-item">
-    <div>
-      <b>${esc(p.famCode)}</b> <span class="sub">(${esc(p.targetFather)})</span>
-      <div class="sub">${p.members.length} አባላት · ${new Date(p.savedAt).toLocaleTimeString()}</div>
-    </div>
-    <button class="danger sm" onclick="state.pending.splice(${i},1);saveState();renderAll()">ሰርዝ</button>
-  </div>`).join("");
 }
 
 async function syncPendingNow() {
-  if (!state.pending.length) { toast("✅ የሚላክ ነገር የለም"); return; }
-  if (!navigator.onLine) { toast("🟠 ኦፍላይን ነህ፤ ኢንተርኔት ሲመጣ ላክ"); return; }
+  if (!state.pending.length) { toast("የሚላክ ቤተሰብ የለም"); return true; }
+  if (!navigator.onLine) { toast("ኦፍላይን ነዎት — ኢንተርኔት ሲመጣ ይላኩ"); return false; }
 
   const btn = document.getElementById("syncNowBtn");
+  const subBtn = document.getElementById("submitBtn");
   const stEl = document.getElementById("syncStatus");
   btn.disabled = true; btn.textContent = "በመላክ ላይ...";
-  stEl.textContent = "";
+  subBtn.disabled = true; subBtn.textContent = "ወደ Master እና ቤተሰብ ታብ በመላክ ላይ...";
 
   try {
-    // text/plain + credentials: omit => CORS preflight የለም፣ የጎግል ኢሜል ግጭት የለም!
     const res = await fetch(API_URL, {
       method: "POST",
       credentials: "omit",
       redirect: "follow",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        father: state.auth.father,
-        pin: state.auth.pin,
-        batches: state.pending
-      })
+      body: JSON.stringify({ father: state.auth.father, pin: state.auth.pin, batches: state.pending })
     });
     const data = await res.json();
-    if (!data.ok) { stEl.textContent = "❌ " + (data.error || "ስህተት"); return; }
+    if (!data.ok) {
+      stEl.style.color = "var(--danger)";
+      stEl.textContent = data.error || "ስህተት ተፈጥሯል";
+      toast(data.error || "መላክ አልተቻለም");
+      return false;
+    }
+
+    // Apply assigned FAM-xxx back to local cache immediately
+    const assigned = data.assignedCodes || [];
+    const myIdx = FATHERS.indexOf(state.activeFather);
+    state.pending.forEach((b, bi) => {
+      const finalCode = assigned[bi] || b.famCode;
+      if (!finalCode) return;
+      const ids = new Set(b.members.map(m => m.id));
+      state.rows.forEach(r => {
+        if (r[7] === myIdx && r[8] === finalCode && !ids.has(r[0])) {
+          r[8] = "ለአዲስ ቤተሰብ ምደባ ዝግጁ"; r[9] = "ነባር (ምደባ የሚጠብቅ)";
+        }
+      });
+      b.members.forEach(m => {
+        const ri = state.rows.findIndex(r => r[0] === m.id);
+        if (ri >= 0) { state.rows[ri][7] = myIdx; state.rows[ri][8] = finalCode; state.rows[ri][9] = m.role; }
+      });
+    });
 
     state.pending = [];
+    if (data.confirmed) state.confirmed = data.confirmed;
     saveState();
     renderAll();
-    let msg = `✅ ተልኳል! የዘመኑ: ${data.updated} | አዲስ የተመዘገቡ: ${data.created} | የተዛወሩ: ${data.transferred}`;
-    if (data.warnings && data.warnings.length) msg += "\n" + data.warnings.join(" | ");
-    stEl.textContent = msg;
-    toast("✅ Master_Students ዘምኗል!");
+
+    const codeTxt = assigned.length ? (" (" + assigned.join(", ") + ")") : "";
+    stEl.style.color = "var(--primary)";
+    stEl.textContent = "ተሳክቷል" + codeTxt + "! የዘመኑ: " + data.updated + " | የተዛወሩ: " + data.transferred;
+    toast("ተልኳል" + codeTxt + " — ቤተሰብ ታብ ዘምኗል!");
+    return true;
   } catch (err) {
-    stEl.textContent = "❌ መላክ አልተቻለም፡ " + err.message;
+    stEl.style.color = "var(--danger)";
+    stEl.textContent = "መላክ አልተቻለም — ኦፍላይን ላይ ተቀምጧል";
+    toast("መላክ አልተቻለም — ሲንክ ላይ ተቀምጧል");
+    return false;
   } finally {
-    btn.disabled = false; btn.textContent = "☁️ ያልተላኩትን አሁን ላክ";
+    btn.disabled = false; btn.textContent = "ያልተላኩትን አሁን ላክ";
+    subBtn.disabled = false; subBtn.textContent = "ቤተሰቡን አስቀምጥና ላክ";
   }
+}
+
+// ---- TAB 2: CONFIRMED / SUBMITTED FAMILIES ----
+function renderSubmittedList() {
+  const fIdx = FATHERS.indexOf(state.activeFather);
+  const myConfirmedCodes = Object.keys(state.confirmed || {})
+    .filter(c => state.confirmed[c] && state.confirmed[c].father === state.activeFather)
+    .sort((a, b) => (parseInt((a.match(/\d+/)||["9999"])[0],10)) - (parseInt((b.match(/\d+/)||["9999"])[0],10)));
+
+  document.getElementById("subCount").textContent = myConfirmedCodes.length;
+  const el = document.getElementById("submittedList");
+  if (!myConfirmedCodes.length) {
+    el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted)">ገና በዚህ ንስሐ አባት የተሞላ ቤተሰብ የለም — «ቤተሰብ ሙላ» ላይ ጀምሩ</div>';
+    return;
+  }
+
+  el.innerHTML = myConfirmedCodes.map(code => {
+    const mems = state.rows.filter(r => r[7] === fIdx && r[8] === code);
+    const dad = mems.find(r => (r[9]||"").includes("የቤተሰብ አባት"));
+    const mom = mems.find(r => (r[9]||"").includes("የቤተሰብ እናት"));
+    const kids = mems.length - (dad ? 1 : 0) - (mom ? 1 : 0);
+    return `<div class="fam-card" onclick="editConfirmedFamily('${esc(code)}')">
+      <div class="fam-ava">${esc(code.replace("FAM-",""))}</div>
+      <div class="p-info">
+        <div class="row"><b style="font-size:14.5px">${esc(code)}</b><span class="chip ok">${kids} ልጆች</span></div>
+        <div class="p-sub">አባት፡ ${esc(dad ? dad[1] : "—")} · እናት፡ ${esc(mom ? mom[1] : "—")}</div>
+      </div>
+      <span class="chip">አስተካክል</span>
+    </div>`;
+  }).join("");
+}
+
+function editConfirmedFamily(code) {
+  const fIdx = FATHERS.indexOf(state.activeFather);
+  form = { editFamCode: code, father: null, mother: null, children: [] };
+  state.rows.forEach(r => {
+    if (r[7] !== fIdx || r[8] !== code) return;
+    const obj = { id: r[0], name: r[1], phone: r[2], gender: r[3], dept: r[4], year: r[5], block: r[6], fatherIdx: r[7], famId: r[8] };
+    const role = r[9] || "";
+    if (role.includes("የቤተሰብ አባት") && !form.father) form.father = obj;
+    else if (role.includes("የቤተሰብ እናት") && !form.mother) form.mother = obj;
+    else form.children.push(obj);
+  });
+  renderForm();
+  switchTab("tabForm");
+}
+
+function renderSyncTab() {
+  document.getElementById("lastPullTxt").textContent = state.lastPull
+    ? "መጨረሻ የወረደበት፡ " + new Date(state.lastPull).toLocaleString()
+    : "መጨረሻ የወረደበት፡ —";
+  const list = document.getElementById("pendingList");
+  if (!state.pending.length) {
+    list.innerHTML = '<div class="card" style="text-align:center;color:var(--muted)">ሁሉም ተልኳል — ያልተላከ የለም</div>';
+    return;
+  }
+  list.innerHTML = state.pending.map((p, i) => `<div class="fam-card" style="cursor:default">
+    <div class="fam-ava pend">${esc(p.famCode ? p.famCode.replace("FAM-","") : "አዲስ")}</div>
+    <div class="p-info">
+      <div class="p-name">${esc(p.leaderLabel || p.famCode || "አዲስ ቤተሰብ")}</div>
+      <div class="p-sub">${p.members.length} አባላት · ${esc(p.targetFather)}</div>
+    </div>
+    <button class="btn btn-danger-soft btn-sm" onclick="state.pending.splice(${i},1);saveState();renderAll()">ሰርዝ</button>
+  </div>`).join("");
 }
 </script>
 </body>
