@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#165B43">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>WKU ግቢ ጉባኤ — የቤተሰብ መሙያ</title>
+<link rel="manifest" href="manifest.json">
 <style>
 :root{
   --bg:#F4F6F4;
@@ -317,7 +318,7 @@ const ETH_LABIO = {
   0x1310:"gwe",0x1312:"gwi",0x1313:"gwa",0x1314:"gwe",0x1315:"gw"
 };
 const VOWELS_NORM = ["e","u","i","a","e","","o","wa"];
-const VOWELS_A1   = ["a","u","i","a","e","e","o","wa"]; // ለ ሀ፣ ሐ፣ ኀ፣ አ፣ ዐ
+const VOWELS_A1   = ["a","u","i","a","e","e","o","wa"];
 
 function amharicToLatin(str) {
   let out = "";
@@ -356,7 +357,6 @@ function normalizeLatin(str) {
   return s;
 }
 
-// የድምጽ አጽም (Consonant Skeleton) — ለምሳሌ ዳግም=dgm, Dagim=dgm, ጽዮን=tsn, Tsion=tsn, ዮሐንስ=yhns, Yohannes=yhns
 function toPhoneticWord(w) {
   if (!w) return "";
   if (/^\d+$/.test(w)) return w;
@@ -384,10 +384,8 @@ function matchPhonetic(studentPack, queryPack) {
     const qSkel = queryPack.skelWords[i];
     let bestWordScore = 0;
 
-    // 1. ቀጥታ የስልክ ወይም የፊደል ተዛምዶ
     if (studentPack.raw.includes(qw)) bestWordScore = Math.max(bestWordScore, 90);
 
-    // 2. በእያንዳንዱ የስም ቃል ላይ በላቲንና በድምጽ አጽም (Amharic ↔ English) መፈተሽ
     for (let j = 0; j < studentPack.words.length; j++) {
       const sw = studentPack.words[j];
       const sSkel = studentPack.skelWords[j];
@@ -404,7 +402,7 @@ function matchPhonetic(studentPack, queryPack) {
       }
     }
 
-    if (bestWordScore === 0) return 0; // ሁሉም የተጻፉ ቃላት መገኘት አለባቸው
+    if (bestWordScore === 0) return 0;
     score += bestWordScore;
   }
   return score;
@@ -680,7 +678,6 @@ function renderPickerResults() {
   for (let i = 0; i < state.rows.length; i++) {
     const r = state.rows[i];
     if (searchScope === "mine" && r[7] !== myIdx) continue;
-    // አባት ስትፈልግ ወንድ ቅድሚያ፣ እናት ስትፈልግ ሴት ቅድሚያ
     if (!qRaw) {
       if (pickerRole === "FATHER" && r[3] === "F") continue;
       if (pickerRole === "MOTHER" && r[3] === "M") continue;
@@ -782,7 +779,7 @@ async function submitFamilyForm() {
   const batch = {
     targetFather: state.activeFather,
     famCode: form.editFamCode || "",
-    autoAssignId: !form.editFamCode, // ✅ አዲስ ሲሆን ሰርቨሩ ራሱ የአባቱን ነጻ FAM-xxx ይሰጠዋል!
+    autoAssignId: !form.editFamCode,
     leaderLabel: (form.father ? form.father.name : "") + (form.mother ? (" / " + form.mother.name) : ""),
     members,
     savedAt: Date.now()
@@ -834,7 +831,6 @@ async function syncPendingNow() {
       return false;
     }
 
-    // Apply assigned FAM-xxx back to local cache immediately
     const assigned = data.assignedCodes || [];
     const myIdx = FATHERS.indexOf(state.activeFather);
     state.pending.forEach((b, bi) => {
@@ -935,6 +931,10 @@ function renderSyncTab() {
     </div>
     <button class="btn btn-danger-soft btn-sm" onclick="state.pending.splice(${i},1);saveState();renderAll()">ሰርዝ</button>
   </div>`).join("");
+}
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
 </script>
 </body>
